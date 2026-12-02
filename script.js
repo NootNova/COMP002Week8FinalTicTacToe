@@ -49,9 +49,7 @@ const winCondtions = [
 
 const fieldArray = ["", "", "", "", "", "", "", "", ""]
 
-const fieldArrayActual = [cells[0].textContent, cells[1].textContent, cells[2].textContent, cells[3].textContent, cells[4].textContent, cells[5].textContent, cells[6].textContent, cells[7].textContent, cells[8].textContent];
-
-console.log(fieldArrayActual);
+let fieldArrayActual = [cells[0].textContent, cells[1].textContent, cells[2].textContent, cells[3].textContent, cells[4].textContent, cells[5].textContent, cells[6].textContent, cells[7].textContent, cells[8].textContent];
 
 let currentPlayer = "X";
 
@@ -83,7 +81,7 @@ function switchPlayer() {
 
 function updateCell() {
 
-    const cellIndex = this;
+    cellIndex = this;
 
     if(running == true & cellIndex.textContent == "") {
 
@@ -91,13 +89,23 @@ function updateCell() {
 
     switchPlayer();
 
-    return cells.textContent = cellIndex;
+    fieldArrayActual = [cells[0].textContent, cells[1].textContent, cells[2].textContent, cells[3].textContent, cells[4].textContent, cells[5].textContent, cells[6].textContent, cells[7].textContent, cells[8].textContent];
+
+    console.log(fieldArrayActual);
+
+    checkWinner();
 
     } else {
 
         return;
 
     };
+
+};
+
+function checkWinner() {
+
+
 
 };
 
