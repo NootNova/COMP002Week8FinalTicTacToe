@@ -47,9 +47,7 @@ const winCondtions = [
 
 ];
 
-const fieldArray = ["", "", "", "", "", "", "", "", ""]
-
-let fieldArrayActual = [cells[0].textContent, cells[1].textContent, cells[2].textContent, cells[3].textContent, cells[4].textContent, cells[5].textContent, cells[6].textContent, cells[7].textContent, cells[8].textContent];
+const fieldArray = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 let currentPlayer = "X";
 
@@ -83,17 +81,15 @@ function updateCell() {
 
     cellIndex = this;
 
-    if(running == true & cellIndex.textContent == "") {
+    if(running == true && cellIndex.textContent == "") {
 
     cellIndex.textContent = currentPlayer;
 
-    switchPlayer();
-
     fieldArrayActual = [cells[0].textContent, cells[1].textContent, cells[2].textContent, cells[3].textContent, cells[4].textContent, cells[5].textContent, cells[6].textContent, cells[7].textContent, cells[8].textContent];
 
-    console.log(fieldArrayActual);
-
     checkWinner();
+
+    switchPlayer();
 
     } else {
 
@@ -103,9 +99,51 @@ function updateCell() {
 
 };
 
+console.log(winCondtions.length, winCondtions[2]);
+
 function checkWinner() {
 
+    for(let i = 0; i < winCondtions.length; i++) {
 
+        let condtion = winCondtions[i];
+
+        let cellA = fieldArrayActual[condtion[0]];
+
+        let cellB = fieldArrayActual[condtion[1]];
+
+        let cellC = fieldArrayActual[condtion[2]];
+
+        if(cellA == "" || cellB == "" || cellC == "") {
+
+            continue;
+
+        } else if (cellA == cellB && cellB == cellC) {
+
+            running = false;
+
+            tallyScore();
+
+            return;
+
+        };
+
+    };
+
+};
+
+function tallyScore() {
+
+    if(currentPlayer == "X") {
+
+        xScore.textContent++;
+
+    } else if(currentPlayer == "O") {
+
+        oScore.textContent++;
+
+    };
+
+    return;
 
 };
 
