@@ -49,6 +49,10 @@ const winCondtions = [
 
 const fieldArray = ["", "", "", "", "", "", "", "", ""]
 
+const fieldArrayActual = [cells[0].textContent, cells[1].textContent, cells[2].textContent, cells[3].textContent, cells[4].textContent, cells[5].textContent, cells[6].textContent, cells[7].textContent, cells[8].textContent];
+
+console.log(fieldArrayActual);
+
 let currentPlayer = "X";
 
 turnTextArea.textContent = `${currentPlayer}'s turn`
@@ -86,6 +90,8 @@ function updateCell() {
     cellIndex.textContent = currentPlayer;
 
     switchPlayer();
+
+    return cells.textContent = cellIndex;
 
     } else {
 
