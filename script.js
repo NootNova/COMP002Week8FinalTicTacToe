@@ -151,6 +151,10 @@ function restartGame() {
 
     console.log("Button was clicked!");
 
+    currentPlayer = "X";
+
+    turnTextArea.textContent = `${currentPlayer}'s turn`
+
     startGame();
 
 };
