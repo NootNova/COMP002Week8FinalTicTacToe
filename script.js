@@ -89,8 +89,6 @@ function updateCell() {
 
     checkWinner();
 
-    switchPlayer();
-
     } else {
 
         return;
@@ -128,6 +126,8 @@ function checkWinner() {
         };
 
     };
+
+    switchPlayer();
 
 };
 
