@@ -5,7 +5,7 @@ const cells = document.querySelectorAll(".game-square");
     cells.forEach(cell => cell.addEventListener("click", updateCell));
 
 
-document.addEventListener("DOMContentLoaded", startGame());
+document.addEventListener("DOMContentLoaded", pageLoad());
 
 
 const playAgain = document.querySelector("#button-play-again");
@@ -14,11 +14,6 @@ const playAgain = document.querySelector("#button-play-again");
 
 
 const turnTextArea = document.querySelector('#turn')
-
-
-const xScore = document.querySelector("#scoreboard-x");
-
-const oScore = document.querySelector("#scoreboard-o");
 
 
 const winCondtions = [
@@ -47,17 +42,11 @@ const winCondtions = [
 
 ];
 
-const fieldArray = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+let tileCounter = 0;
 
 let currentPlayer = "X";
 
 turnTextArea.textContent = `${currentPlayer}'s turn`
-
-function startGame() {
-
-    running = true;
-
-};
 
 function switchPlayer() {
 
@@ -83,6 +72,8 @@ function updateCell() {
 
     if(running == true && cellIndex.textContent == "") {
 
+    tileCounter++;
+
     cellIndex.textContent = currentPlayer;
 
     fieldArrayActual = [cells[0].textContent, cells[1].textContent, cells[2].textContent, cells[3].textContent, cells[4].textContent, cells[5].textContent, cells[6].textContent, cells[7].textContent, cells[8].textContent];
@@ -98,6 +89,14 @@ function updateCell() {
 };
 
 function checkWinner() {
+
+    if(tileCounter == 9) {
+
+        tieGame();
+
+        return;
+
+    };
 
     for(let i = 0; i < winCondtions.length; i++) {
 
@@ -135,15 +134,29 @@ function tallyScore() {
 
         xScore.textContent++;
 
+        localStorage.setItem (["playerX"], [xScore.textContent]);
+
     } else if(currentPlayer == "O") {
 
         oScore.textContent++;
+
+        localStorage.setItem (["playerO"], [oScore.textContent])
 
     };
 
     return;
 
 };
+
+function tieGame() {
+
+    running = false;
+
+    turnTextArea.textContent = "Tie game!";
+
+    return;
+
+;}
 
 function restartGame() {
 
@@ -153,6 +166,22 @@ function restartGame() {
 
     cells.forEach(cell => cell.textContent = "");
 
-    startGame();
+    running = true;
+
+};
+
+function pageLoad() {
+
+    const xScore = document.querySelector("#scoreboard-x");
+
+    const oScore = document.querySelector("#scoreboard-o");
+
+    running = true;
+
+    localStorage.getItem(["playerX"]);
+
+    xScore.textContent = localStorage.getItem(["playerX"]);
+
+    localStorage.getItem(["playerO"]);
 
 };
