@@ -1,11 +1,16 @@
 
 
-const cells = document.querySelectorAll(".game-square");
+const xScore = document.querySelector("#scoreboard-x");
 
-    cells.forEach(cell => cell.addEventListener("click", updateCell));
+const oScore = document.querySelector("#scoreboard-o");
 
 
 document.addEventListener("DOMContentLoaded", pageLoad());
+
+
+const cells = document.querySelectorAll(".game-square");
+
+    cells.forEach(cell => cell.addEventListener("click", updateCell));
 
 
 const playAgain = document.querySelector("#button-play-again");
@@ -42,7 +47,7 @@ const winCondtions = [
 
 ];
 
-let tileCounter = 0;
+let clickCounter = 0;
 
 let currentPlayer = "X";
 
@@ -72,7 +77,7 @@ function updateCell() {
 
     if(running == true && cellIndex.textContent == "") {
 
-    tileCounter++;
+    clickCounter++;
 
     cellIndex.textContent = currentPlayer;
 
@@ -90,7 +95,7 @@ function updateCell() {
 
 function checkWinner() {
 
-    if(tileCounter == 9) {
+    if(clickCounter == 9) {
 
         tieGame();
 
@@ -132,15 +137,19 @@ function tallyScore() {
 
     if(currentPlayer == "X") {
 
+        turnTextArea.textContent = `${currentPlayer} wins!`;
+
         xScore.textContent++;
 
-        localStorage.setItem (["playerX"], [xScore.textContent]);
+        localStorage.setItem ("playerX", xScore.textContent);
 
     } else if(currentPlayer == "O") {
 
+        turnTextArea.textContent = `${currentPlayer} wins!`;
+
         oScore.textContent++;
 
-        localStorage.setItem (["playerO"], [oScore.textContent])
+        localStorage.setItem ("playerO", oScore.textContent)
 
     };
 
@@ -160,6 +169,8 @@ function tieGame() {
 
 function restartGame() {
 
+    clickCounter = 0;
+
     currentPlayer = "X";
 
     turnTextArea.textContent = `${currentPlayer}'s turn`
@@ -172,16 +183,10 @@ function restartGame() {
 
 function pageLoad() {
 
-    const xScore = document.querySelector("#scoreboard-x");
-
-    const oScore = document.querySelector("#scoreboard-o");
-
     running = true;
 
-    localStorage.getItem(["playerX"]);
+    xScore.textContent = localStorage.getItem("playerX");
 
-    xScore.textContent = localStorage.getItem(["playerX"]);
-
-    localStorage.getItem(["playerO"]);
+    oScore.textContent = localStorage.getItem("playerO");
 
 };
