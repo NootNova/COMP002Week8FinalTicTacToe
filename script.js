@@ -97,8 +97,6 @@ function updateCell() {
 
 };
 
-console.log(winCondtions.length, winCondtions[2]);
-
 function checkWinner() {
 
     for(let i = 0; i < winCondtions.length; i++) {
@@ -149,11 +147,11 @@ function tallyScore() {
 
 function restartGame() {
 
-    console.log("Button was clicked!");
-
     currentPlayer = "X";
 
     turnTextArea.textContent = `${currentPlayer}'s turn`
+
+    cells.forEach(cell => cell.textContent = "");
 
     startGame();
 
