@@ -135,17 +135,16 @@ function checkWinner() {
 
 function tallyScore() {
 
-    if(currentPlayer == "X") {
+    
+    turnTextArea.textContent = `${currentPlayer} wins!`;
 
-        turnTextArea.textContent = `${currentPlayer} wins!`;
+    if(currentPlayer == "X") {
 
         xScore.textContent++;
 
         localStorage.setItem ("playerX", xScore.textContent);
 
     } else if(currentPlayer == "O") {
-
-        turnTextArea.textContent = `${currentPlayer} wins!`;
 
         oScore.textContent++;
 
